@@ -49,7 +49,7 @@ jobs:
       # MSRV that nothing builds against is a claim, not a guarantee: every
       # `stable`-only job passes while a newly-used API silently raises the real
       # floor, and the first person to find out is a user on an older toolchain.
-      - uses: dtolnay/rust-toolchain@1.85
+      - uses: dtolnay/rust-toolchain@1.89
       - uses: Swatinem/rust-cache@v2
       - name: The declared MSRV still builds the workspace
         run: cargo check --workspace --all-features
@@ -59,8 +59,8 @@ jobs:
         # claim.
         run: |
           declared=$(grep -m1 '^rust-version' Cargo.toml | cut -d'"' -f2)
-          if [ "$declared" != "1.85" ]; then
-            echo "::error::Cargo.toml says rust-version = \"$declared\" but this job pins 1.85 — update both"
+          if [ "$declared" != "1.89" ]; then
+            echo "::error::Cargo.toml says rust-version = \"$declared\" but this job pins 1.89 — update both"
             exit 1
           fi
 

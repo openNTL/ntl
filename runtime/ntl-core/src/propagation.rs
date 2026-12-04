@@ -267,10 +267,10 @@ pub fn select_synapses<'a>(
         .iter()
         .filter(|s| {
             // Never propagate back down the synapse the signal arrived on.
-            if let Some(arrival_id) = arrival_synapse {
-                if s.id.0 == arrival_id {
-                    return false;
-                }
+            if let Some(arrival_id) = arrival_synapse
+                && s.id.0 == arrival_id
+            {
+                return false;
             }
             // `can_carry`, not `== Active`: a Weakening synapse is still
             // connected, and must stay eligible or it can never earn its
@@ -292,14 +292,14 @@ pub fn select_synapses<'a>(
     }
 
     // A direct synapse to the destination is not a routing guess.
-    if let PropagationScope::Targeted { destination } = scope {
-        if let Some(direct) = eligible.iter().find(|s| &s.remote_node == destination) {
-            return vec![Chosen {
-                synapse: direct,
-                score: score_synapse(direct, signal_type, now_ns, &config.scoring),
-                explored: false,
-            }];
-        }
+    if let PropagationScope::Targeted { destination } = scope
+        && let Some(direct) = eligible.iter().find(|s| &s.remote_node == destination)
+    {
+        return vec![Chosen {
+            synapse: direct,
+            score: score_synapse(direct, signal_type, now_ns, &config.scoring),
+            explored: false,
+        }];
     }
 
     let scores: Vec<f32> = eligible

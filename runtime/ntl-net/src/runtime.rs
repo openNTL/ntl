@@ -454,7 +454,7 @@ impl Runtime {
 
                 // The heavier work runs less often.
                 let per_sweep = (MAINTENANCE_INTERVAL_SECS * 1_000) / ACTIVATION_POLL_INTERVAL_MS;
-                if ticks % per_sweep.max(1) != 0 {
+                if !ticks.is_multiple_of(per_sweep.max(1)) {
                     continue;
                 }
                 match node.sweep_timeouts(256) {
@@ -514,13 +514,13 @@ async fn run_session(
         // default: a live session is working, and a reconnect that races a
         // half-closed socket should not cost the traffic in flight.
         let mut guard = sessions.write().await;
-        if let Some(existing) = guard.get(&peer.node_id) {
-            if !existing.outbound.is_closed() {
-                return Err(RuntimeError::Handshake(format!(
-                    "{} already has a live session; refusing the duplicate",
-                    peer.node_id
-                )));
-            }
+        if let Some(existing) = guard.get(&peer.node_id)
+            && !existing.outbound.is_closed()
+        {
+            return Err(RuntimeError::Handshake(format!(
+                "{} already has a live session; refusing the duplicate",
+                peer.node_id
+            )));
         }
         guard.insert(
             peer.node_id.clone(),
@@ -848,10 +848,10 @@ async fn read_loop(
         let ok = ntl_core::crypto::verify_signal(&ClassicalModule, &signal, &key).unwrap_or(false);
         if !ok {
             let mut pruned = false;
-            if let Ok(Some(record)) = node.store().synapse_for_peer(&peer.node_id) {
-                if let Ok(Some(outcome)) = node.penalize_signature_failure(&record.id) {
-                    pruned = outcome.pruned;
-                }
+            if let Ok(Some(record)) = node.store().synapse_for_peer(&peer.node_id)
+                && let Ok(Some(outcome)) = node.penalize_signature_failure(&record.id)
+            {
+                pruned = outcome.pruned;
             }
             let _ = events
                 .send(Event::SignatureFailed {

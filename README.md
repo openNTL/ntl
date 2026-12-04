@@ -6,7 +6,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Spec Version](https://img.shields.io/badge/spec-beta__0.0.0-blue.svg)](https://openntl.org/spec/overview)
 [![npm](https://img.shields.io/badge/npm-%40bundu%2Fntl--cli-red.svg)](https://www.npmjs.com/package/@bundu/ntl-cli)
-![Rust](<https://img.shields.io/badge/Rust-1.85+_(2024_edition)-000000?logo=rust&logoColor=white>)
+![Rust](<https://img.shields.io/badge/Rust-1.89+_(2024_edition)-000000?logo=rust&logoColor=white>)
 
 **Version:** 0.2.0-beta.1 (spec `beta_0.0.0`) | **Docs:** [openntl.org](https://openntl.org) | **CLI:** [`@bundu/ntl-cli`](https://www.npmjs.com/package/@bundu/ntl-cli) | **Licence:** Apache 2.0
 
@@ -16,7 +16,7 @@ NTL is an open source data transfer layer that replaces the request-response par
 
 The Rust reference implementation is a Cargo workspace of twelve members,
 all at `0.2.0-beta.1`, all Apache 2.0, all with `unsafe_code = "forbid"` at
-the workspace root. `rust-version` is 1.85, edition 2024.
+the workspace root. `rust-version` is 1.89, edition 2024.
 
 ## Why NTL?
 
