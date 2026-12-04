@@ -568,11 +568,11 @@ impl Node {
                 .store
                 .resolve_decision(id, Outcome::TimedOut, now)
                 .map_err(|e| crate::Error::Serialization(e.to_string()))?;
-            if let Some(e) = updated {
-                if e.resolved_at_ns == Some(now) {
-                    self.apply_outcome_to_synapse(&e, Outcome::TimedOut, now)?;
-                    resolved += 1;
-                }
+            if let Some(e) = updated
+                && e.resolved_at_ns == Some(now)
+            {
+                self.apply_outcome_to_synapse(&e, Outcome::TimedOut, now)?;
+                resolved += 1;
             }
         }
         Ok(resolved)

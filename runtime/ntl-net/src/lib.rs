@@ -47,10 +47,10 @@ pub fn open_store(config: &ntl_core::config::StorageConfig) -> Result<Arc<dyn No
 
 /// Expand a leading `~/` against `$HOME`.
 fn expand(path: &str) -> std::path::PathBuf {
-    if let Some(rest) = path.strip_prefix("~/") {
-        if let Some(home) = std::env::var_os("HOME") {
-            return std::path::PathBuf::from(home).join(rest);
-        }
+    if let Some(rest) = path.strip_prefix("~/")
+        && let Some(home) = std::env::var_os("HOME")
+    {
+        return std::path::PathBuf::from(home).join(rest);
     }
     std::path::PathBuf::from(path)
 }

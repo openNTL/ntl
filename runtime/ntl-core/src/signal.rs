@@ -426,8 +426,7 @@ impl Signal {
     /// [`crate::Error::InvalidSignal`] if the result exceeds
     /// [`Self::MAX_SIZE`].
     pub fn encode(&self) -> crate::Result<Vec<u8>> {
-        let bytes =
-            serde_cbor::to_vec(self).map_err(|e| crate::Error::Serialization(e.to_string()))?;
+        let bytes = cbor_to_vec(self)?;
         if bytes.len() > Self::MAX_SIZE {
             return Err(crate::Error::InvalidSignal(format!(
                 "encoded signal is {} bytes, exceeding the {} byte maximum",
@@ -456,7 +455,7 @@ impl Signal {
                 Self::MAX_SIZE
             )));
         }
-        serde_cbor::from_slice(bytes).map_err(|e| crate::Error::Serialization(e.to_string()))
+        cbor_from_slice(bytes)
     }
 
     /// The bytes an origin signature covers.
@@ -493,7 +492,7 @@ impl Signal {
         unsigned.trace = Vec::new();
         unsigned.ttl = 0;
         unsigned.weight = 0.0;
-        serde_cbor::to_vec(&unsigned).map_err(|e| crate::Error::Serialization(e.to_string()))
+        cbor_to_vec(&unsigned)
     }
 }
 
@@ -625,6 +624,30 @@ impl SignalBuilder {
         let clock = crate::time::SystemClock;
         let mut rng = crate::rng::SplitMix64::from_identity(&origin.0, clock.now_ns());
         self.build_unsigned_with(origin, &clock, &mut rng)
+    }
+}
+
+/// CBOR encode. Byte-for-byte identical to the `serde_cbor` encoding this
+/// replaced (checked against 2M random `f32` values and the structure
+/// shapes `Signal` uses), so signatures made before the swap still verify.
+fn cbor_to_vec<T: serde::Serialize>(value: &T) -> crate::Result<Vec<u8>> {
+    let mut out = Vec::new();
+    ciborium::into_writer(value, &mut out)
+        .map_err(|e| crate::Error::Serialization(e.to_string()))?;
+    Ok(out)
+}
+
+/// CBOR decode that, like `serde_cbor::from_slice`, rejects trailing bytes.
+fn cbor_from_slice<T: serde::de::DeserializeOwned>(bytes: &[u8]) -> crate::Result<T> {
+    let mut reader = bytes;
+    let value = ciborium::from_reader(&mut reader)
+        .map_err(|e| crate::Error::Serialization(e.to_string()))?;
+    if reader.is_empty() {
+        Ok(value)
+    } else {
+        Err(crate::Error::Serialization(
+            "trailing data after CBOR value".to_string(),
+        ))
     }
 }
 

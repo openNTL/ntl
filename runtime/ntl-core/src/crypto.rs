@@ -3,6 +3,9 @@
 //! NTL treats cryptography as a swappable module, not a foundational
 //! dependency. This enables post-quantum readiness and crypto agility.
 
+#[cfg(feature = "pq-crypto")]
+pub use crate::crypto_pq::{HybridKem, HybridModule};
+
 use crate::Result;
 
 /// Crypto module identifiers this build can actually use.
@@ -17,6 +20,8 @@ pub fn supported_modules() -> &'static [&'static str] {
     &[
         #[cfg(feature = "classical-crypto")]
         "classical-v1",
+        #[cfg(feature = "pq-crypto")]
+        "hybrid-v1",
     ]
 }
 
@@ -33,17 +38,30 @@ pub fn default_module() -> Option<&'static str> {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PublicKey(pub Vec<u8>);
 
-/// Private key bytes.
-#[derive(Debug, Clone)]
+/// Private key bytes. Wiped on drop; `Debug` never prints the bytes.
+#[derive(Clone, zeroize::Zeroize, zeroize::ZeroizeOnDrop)]
 pub struct PrivateKey(pub Vec<u8>);
+
+impl std::fmt::Debug for PrivateKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "PrivateKey(<{} bytes redacted>)", self.0.len())
+    }
+}
 
 /// Cryptographic signature bytes.
 #[derive(Debug, Clone)]
 pub struct Signature(pub Vec<u8>);
 
-/// Shared secret derived from key exchange.
-#[derive(Debug, Clone)]
+/// Shared secret derived from key exchange. Wiped on drop; `Debug` never
+/// prints the bytes.
+#[derive(Clone, zeroize::Zeroize, zeroize::ZeroizeOnDrop)]
 pub struct SharedSecret(pub Vec<u8>);
+
+impl std::fmt::Debug for SharedSecret {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "SharedSecret(<{} bytes redacted>)", self.0.len())
+    }
+}
 
 /// Hash output bytes.
 #[derive(Debug, Clone, PartialEq, Eq)]

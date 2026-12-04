@@ -219,10 +219,10 @@ impl RetryPolicy {
         elapsed_secs: u64,
         last_reason: Option<RejectReason>,
     ) -> bool {
-        if let Some(reason) = last_reason {
-            if !reason.is_transient() {
-                return false;
-            }
+        if let Some(reason) = last_reason
+            && !reason.is_transient()
+        {
+            return false;
         }
         attempts_made < self.max_attempts && elapsed_secs < self.total_deadline_secs
     }

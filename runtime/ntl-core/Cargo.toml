@@ -17,11 +17,14 @@ rust-version.workspace = true
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
-serde_cbor.workspace = true
+ciborium.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 bytes.workspace = true
 blake3.workspace = true
+# Secret material (private keys, shared secrets) is wiped on drop. Pure Rust,
+# no_std, builds for wasm32, so it is not feature-gated.
+zeroize.workspace = true
 toml.workspace = true
 
 # default-features = false drops ulid's `rand` dependency, whose `getrandom`
@@ -33,22 +36,23 @@ toml.workspace = true
 # serde by hand over the 16 raw bytes the wire format specifies.
 ulid = { version = "1", default-features = false }
 
-# Concrete crypto backends are optional. The post-quantum ones bind to C and
-# cannot build for wasm32; the wasm check therefore runs with
+# Concrete crypto backends are optional. The post-quantum one (aws-lc-rs)
+# binds to C and cannot build for wasm32; the wasm check therefore runs with
 # --no-default-features.
-pqcrypto-dilithium = { workspace = true, optional = true }
-pqcrypto-kyber = { workspace = true, optional = true }
+aws-lc-rs = { workspace = true, optional = true }
 ed25519-dalek = { workspace = true, optional = true }
 x25519-dalek = { workspace = true, optional = true }
 aes-gcm = { workspace = true, optional = true }
 
 [features]
 default = ["pq-crypto", "classical-crypto"]
-pq-crypto = ["dep:pqcrypto-dilithium", "dep:pqcrypto-kyber", "dep:aes-gcm"]
+pq-crypto = ["dep:aws-lc-rs", "dep:ed25519-dalek", "dep:x25519-dalek"]
 classical-crypto = ["dep:ed25519-dalek", "dep:x25519-dalek", "dep:aes-gcm"]
 hybrid-crypto = ["pq-crypto", "classical-crypto"]
 
 [dev-dependencies]
+ml-dsa = "0.1"
+ml-kem = "0.3"
 proptest.workspace = true
 tempfile.workspace = true
 

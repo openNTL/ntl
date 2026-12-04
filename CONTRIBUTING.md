@@ -24,7 +24,7 @@ cargo fmt --all
 
 ## Development Requirements
 
-- Rust 1.85+ (install via [rustup](https://rustup.rs)). This is the
+- Rust 1.89+ (install via [rustup](https://rustup.rs)). This is the
   `rust-version` in the workspace manifest and CI has a job pinned to it, so
   raising the floor means changing both — a newly-used API that needs a later
   compiler fails there rather than in a user's build.
@@ -45,7 +45,7 @@ cargo fmt --all
    cargo test --workspace --all-features
    cargo check -p ntl-core --target wasm32-unknown-unknown --no-default-features
    RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
-   cargo check --workspace --all-features    # on 1.85, the declared MSRV
+   cargo check --workspace --all-features    # on 1.89, the declared MSRV
    ```
 
    The wasm32 check is not optional cosmetics: `ntl-core` is required to build

@@ -119,12 +119,12 @@ impl SqliteStore {
     /// Returns [`StoreError::Unavailable`] if the database cannot be opened
     /// or its pragmas cannot be applied.
     pub fn with_config(config: SqliteConfig) -> StoreResult<Self> {
-        if let Some(parent) = config.path.parent() {
-            if !parent.as_os_str().is_empty() {
-                std::fs::create_dir_all(parent).map_err(|e| {
-                    StoreError::Unavailable(format!("cannot create {}: {e}", parent.display()))
-                })?;
-            }
+        if let Some(parent) = config.path.parent()
+            && !parent.as_os_str().is_empty()
+        {
+            std::fs::create_dir_all(parent).map_err(|e| {
+                StoreError::Unavailable(format!("cannot create {}: {e}", parent.display()))
+            })?;
         }
 
         let conn = Connection::open(&config.path).map_err(|e| {
@@ -219,10 +219,10 @@ impl SqliteStore {
 // ---------------------------------------------------------------------------
 
 fn expand_home(path: &str) -> PathBuf {
-    if let Some(rest) = path.strip_prefix("~/") {
-        if let Some(home) = std::env::var_os("HOME") {
-            return PathBuf::from(home).join(rest);
-        }
+    if let Some(rest) = path.strip_prefix("~/")
+        && let Some(home) = std::env::var_os("HOME")
+    {
+        return PathBuf::from(home).join(rest);
     }
     PathBuf::from(path)
 }
