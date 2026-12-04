@@ -61,17 +61,18 @@ NTL ships with a default `PostQuantumModule` that uses:
 
 | Operation    | Algorithm               | Standard |
 | ------------ | ----------------------- | -------- |
-| Signatures   | CRYSTALS-Dilithium      | NIST PQC |
-| Key Exchange | CRYSTALS-Kyber          | NIST PQC |
+| Signatures   | ML-DSA-65 (FIPS 204) + Ed25519 | NIST PQC |
+| Key Exchange | ML-KEM-768 (FIPS 203) + X25519 | NIST PQC |
 | Encryption   | AES-256-GCM (symmetric) | NIST     |
 | Hashing      | BLAKE3                  | —        |
 
 These are the current NIST Post-Quantum Cryptography standards. When they're superseded, a new module is published — the protocol doesn't change.
 
 <Warning>
-  `pq-v1` is **specified but not implemented**. The only module the reference
-  implementation provides today is `classical-v1` — Ed25519 signatures, X25519
-  key agreement, BLAKE3 hashing. See
+  `hybrid-v1` (Ed25519 + ML-DSA-65 signatures, X25519 + ML-KEM-768 key agreement,
+  BLAKE3) is available behind the `pq-crypto` feature. `classical-v1` — Ed25519,
+  X25519, BLAKE3 — remains the default. `pq-v1`, the earlier pre-standard
+  Kyber/Dilithium module, is withdrawn. See
   [spec/crypto-interface](/spec/crypto-interface) for the full status table.
 
 A node configured for a module this build cannot provide **fails to start**,
@@ -86,9 +87,8 @@ opposite of the truth about their deployment's confidentiality horizon.
 `crypto_module` is a top-level field, not a `[crypto]` table:
 
 ```toml
-crypto_module = "classical-v1"   # the only module implemented today
-# crypto_module = "pq-v1"        # specified; not yet available
-# crypto_module = "hybrid-v1"    # specified; not yet available
+crypto_module = "classical-v1"   # the default
+# crypto_module = "hybrid-v1"    # post-quantum hybrid; needs the pq-crypto feature
 ```
 
 Nodes negotiate crypto modules during the synapse handshake. If two nodes

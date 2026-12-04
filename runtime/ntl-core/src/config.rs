@@ -235,7 +235,9 @@ mod tests {
         );
         config.validate().expect("the default must validate");
 
-        for bogus in ["pq-v1", "hybrid-v1", "", "CLASSICAL-V1"] {
+        // `hybrid-v1` is supported under `pq-crypto`; `pq-v1` (the withdrawn
+        // pre-standard Kyber/Dilithium name) never is.
+        for bogus in ["pq-v1", "", "CLASSICAL-V1", "HYBRID-V1"] {
             config.crypto_module = bogus.to_string();
             let err = config
                 .validate()

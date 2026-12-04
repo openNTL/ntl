@@ -55,15 +55,17 @@ Priority order for module selection:
 | Module ID      | Algorithms                               | Status      | In the reference implementation    |
 | -------------- | ---------------------------------------- | ----------- | ---------------------------------- |
 | `classical-v1` | Ed25519 + X25519 + AES-256-GCM + BLAKE3  | REQUIRED    | **Yes** — signing and verification |
-| `pq-v1`        | Dilithium + Kyber + AES-256-GCM + BLAKE3 | RECOMMENDED | No                                 |
-| `hybrid-v1`    | Both PQ and classical (dual signatures)  | OPTIONAL    | No                                 |
+| `pq-v1`        | Withdrawn (was pre-standard Dilithium + Kyber) | -     | No                                 |
+| `hybrid-v1`    | Ed25519 + ML-DSA-65 (FIPS 204) signatures; X25519 + ML-KEM-768 (FIPS 203) key agreement; BLAKE3 | RECOMMENDED | **Yes** — behind the `pq-crypto` feature |
 
 An implementation MUST provide `classical-v1` — it is the floor that makes two
 arbitrary nodes able to negotiate anything at all.
 
 <Warning>
-`pq-v1` is specified but **not implemented** in the reference implementation,
-and 0.1.0-draft was wrong to call it the default. A node whose configuration
+`pq-v1` was specified against the pre-standard Kyber and Dilithium drafts, whose
+wire formats differ from the final FIPS 203 and FIPS 204, and was never
+implemented. It is withdrawn; `hybrid-v1` replaces it. 0.1.0-draft was also
+wrong to call a post-quantum module the default. A node whose configuration
 names an unimplemented module MUST fail to start with an error naming the
 modules it does support. It MUST NOT fall back to a different module silently:
 an operator who asked for post-quantum signing and got Ed25519 has been told
@@ -76,7 +78,16 @@ The reference implementation enforces this in `NodeConfig::validate`, and
 
 The point of this interface is that the choice is not baked into the protocol —
 not that any particular module already exists. Post-quantum readiness means a
-node can adopt `pq-v1` without a wire-format change, which holds today.
+node can adopt `hybrid-v1` without a wire-format change, which holds today.
+
+### `hybrid-v1` wire format
+
+Every `hybrid-v1` key, signature and ciphertext starts with the algorithm
+version byte `0x01`; a reader MUST reject any other value. A signature is
+`0x01 ‖ Ed25519 (64) ‖ ML-DSA-65 (3309)` and is valid only if both halves verify.
+A public key is `0x01 ‖ Ed25519 (32) ‖ ML-DSA-65 (1952)`. A key-agreement
+ciphertext is `0x01 ‖ ephemeral X25519 (32) ‖ ML-KEM-768 (1088)`, and the shared
+secret is a BLAKE3 KDF over both component secrets and every public value.
 
 ## Key Serialization
 

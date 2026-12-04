@@ -49,6 +49,8 @@ pub mod activation;
 pub mod adapter;
 pub mod config;
 pub mod crypto;
+#[cfg(feature = "pq-crypto")]
+mod crypto_pq;
 pub mod delivery;
 pub mod error;
 pub mod learning;
