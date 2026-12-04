@@ -49,7 +49,7 @@ jobs:
       # MSRV that nothing builds against is a claim, not a guarantee: every
       # `stable`-only job passes while a newly-used API silently raises the real
       # floor, and the first person to find out is a user on an older toolchain.
-      - uses: dtolnay/rust-toolchain@1.89
+      - uses: dtolnay/rust-toolchain@d92bbbb03544f480ed5c7ba4b54020e4ed2c4f65 # 1.89 branch, pinned by SHA
       - uses: Swatinem/rust-cache@v2
       - name: The declared MSRV still builds the workspace
         run: cargo check --workspace --all-features
