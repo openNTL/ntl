@@ -58,7 +58,7 @@ async function main() {
     // platform (a lockfile on a build machine, for instance).
     log(
       `no prebuilt binary for ${key}. Build from source:\n` +
-        `  cargo install --git https://github.com/openNTL/ntl ntl-cli`,
+        `  cargo install --git https://github.com/siafuDB/ntl ntl-cli`,
     );
     return;
   }
@@ -73,7 +73,7 @@ async function main() {
   // side uses for Clock and Rng.
   const base =
     process.env["NTL_RELEASE_BASE_URL"] ??
-    `https://github.com/openNTL/ntl/releases/download/v${VERSION}`;
+    `https://github.com/siafuDB/ntl/releases/download/v${VERSION}`;
   await mkdir(BIN_DIR, { recursive: true });
 
   try {
@@ -118,7 +118,7 @@ async function main() {
       `could not download the binary (${error.message}).\n` +
         `  The 'ntl' command will explain this when you run it.\n` +
         `  Build from source instead:\n` +
-        `    cargo install --git https://github.com/openNTL/ntl ntl-cli`,
+        `    cargo install --git https://github.com/siafuDB/ntl ntl-cli`,
     );
   }
 }

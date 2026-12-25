@@ -27,7 +27,7 @@ if (!existsSync(binary)) {
       "  npm install --force @bundu/ntl-cli",
       "",
       "Or build from source, which always works if you have Rust:",
-      "  cargo install --git https://github.com/openNTL/ntl ntl-cli",
+      "  cargo install --git https://github.com/siafuDB/ntl ntl-cli",
       "",
     ].join("\n"),
   );

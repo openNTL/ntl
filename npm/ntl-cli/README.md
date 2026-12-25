@@ -16,13 +16,13 @@ The openNTL CLI is a Rust binary. This package distributes it through npm,
 because npm is the package manager almost every developer already has.
 
 On install it downloads the binary for your platform from the
-[GitHub release](https://github.com/openNTL/ntl/releases) and verifies its
+[GitHub release](https://github.com/siafuDB/ntl/releases) and verifies its
 SHA-256 checksum. `bin/ntl.mjs` is a thin wrapper that execs it.
 
 Prefer to build from source, or on a platform without a prebuilt binary:
 
 ```bash
-cargo install --git https://github.com/openNTL/ntl ntl-cli
+cargo install --git https://github.com/siafuDB/ntl ntl-cli
 ```
 
 ## Quick start

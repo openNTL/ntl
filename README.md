@@ -2,7 +2,7 @@
 
 > The Neural Transfer Layer for Modern Compute
 
-[![CI](https://github.com/openNTL/ntl/actions/workflows/ci.yml/badge.svg)](https://github.com/openNTL/ntl/actions/workflows/ci.yml)
+[![CI](https://github.com/siafuDB/ntl/actions/workflows/ci.yml/badge.svg)](https://github.com/siafuDB/ntl/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Spec Version](https://img.shields.io/badge/spec-beta__0.0.0-blue.svg)](https://openntl.org/spec/overview)
 [![npm](https://img.shields.io/badge/npm-%40bundu%2Fntl--cli-red.svg)](https://www.npmjs.com/package/@bundu/ntl-cli)
@@ -66,7 +66,7 @@ npm install -g @bundu/ntl-cli
 Or build from source, which always works if you have Rust:
 
 ```bash
-cargo install --git https://github.com/openNTL/ntl ntl-cli
+cargo install --git https://github.com/siafuDB/ntl ntl-cli
 ```
 
 Then:

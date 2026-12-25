@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openNTL/ntl.git",
+    "url": "git+https://github.com/siafuDB/ntl.git",
     "directory": "mcp/ntl-postgres-mcp-server"
   },
   "homepage": "https://openntl.org/guides/postgres-mcp",
