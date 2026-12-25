@@ -29,7 +29,7 @@ configured or run today; what it gives you is the contract to implement.
   describe intended behaviour on top of it, and their configuration keys are
   proposed rather than parsed — no `[adapter.*]` table is read by any binary.
 
-Tracking: [openNTL/ntl#14](https://github.com/openNTL/ntl/issues/14).
+Tracking: [openNTL/ntl#14](https://github.com/siafuDB/ntl/issues/14).
 
 </Warning>
 
@@ -265,7 +265,7 @@ fn describe(adapter: &dyn Adapter) -> String {
 
 | Not implemented                               | Where it is going                                                             |
 | --------------------------------------------- | ----------------------------------------------------------------------------- |
-| `Web2Adapter`, `Web3Adapter`, `LegacyAdapter` | The three placeholder crates, [#14](https://github.com/openNTL/ntl/issues/14) |
+| `Web2Adapter`, `Web3Adapter`, `LegacyAdapter` | The three placeholder crates, [#14](https://github.com/siafuDB/ntl/issues/14) |
 | `node.register_adapter(...)`                  | `Node` has no adapter registry; the spec sketches one                         |
 | `start()` / `stop()` lifecycle                | Not on the Rust trait; the spec's interface sketch lists them                 |
 | `[adapter.web2]`, `[adapter.web3]` config     | Commented-out proposals in `config.example.toml`, parsed by nothing           |

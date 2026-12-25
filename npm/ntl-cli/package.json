@@ -11,12 +11,12 @@
     "signal-transport"
   ],
   "homepage": "https://openntl.org",
-  "bugs": "https://github.com/openNTL/ntl/issues",
+  "bugs": "https://github.com/siafuDB/ntl/issues",
   "license": "Apache-2.0",
   "author": "The Bundu Foundation <dev@openntl.org>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openNTL/ntl.git",
+    "url": "git+https://github.com/siafuDB/ntl.git",
     "directory": "npm/ntl-cli"
   },
   "type": "module",

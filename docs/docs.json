@@ -15,7 +15,7 @@
       },
       {
         "label": "GitHub",
-        "href": "https://github.com/openNTL/ntl"
+        "href": "https://github.com/siafuDB/ntl"
       },
       {
         "type": "discord",
@@ -152,7 +152,7 @@
   "footer": {
     "socials": {
       "x": "https://x.com/nyuchiafrica",
-      "github": "https://github.com/openNTL",
+      "github": "https://github.com/siafuDB",
       "linkedin": "https://linkedin.com/company/nyuchi-africa"
     }
   },
